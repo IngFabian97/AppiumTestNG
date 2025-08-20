@@ -48,13 +48,13 @@ protected void sleep(int timeMS){
 }
 }
 
-private static AndroidDriver initDriver(){
+    private static AndroidDriver initDriver(){
     try{
         final var appiumUrl = "http://127.0.0.1:4723/";
         final var desiredCapabilities = getDesiredCapabilities();
 
         Logs.debug("Iniciando el driver con las siguientes capacidades: " + desiredCapabilities.toString());
-        return new AndroidDriver(new URL(appiumUrl), desiredCapabilities);
+    return new AndroidDriver(new URL(appiumUrl), desiredCapabilities);
     }catch (MalformedURLException malformedURLException) {
         Logs.error("Error al iniciar el driver: " + malformedURLException.getLocalizedMessage());
         throw new RuntimeException();

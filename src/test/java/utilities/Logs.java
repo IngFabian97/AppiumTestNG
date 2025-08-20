@@ -3,7 +3,7 @@ package utilities;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.Formatter;
+// ...existing code...
 
 public class Logs {
     private static final Logger log = LogManager.getLogger("AUTOMATION");
@@ -33,26 +33,26 @@ public class Logs {
     }
 
     public static void trace(String format, Object... args) {
-        log.trace(new Formatter().format(format, args).toString());
+        log.trace(String.format(format, args));
     }
 
     public static void debug(String format, Object... args) {
-        log.debug(new Formatter().format(format, args).toString());
+        log.debug(String.format(format, args));
     }
 
     public static void info(String format, Object... args) {
-        log.info(new Formatter().format(format, args).toString());
+        log.info(String.format(format, args));
     }
 
     public static void warning(String format, Object... args) {
-        log.warn(new Formatter().format(format, args).toString());
+        log.warn(String.format(format, args));
     }
 
     public static void error(String format, Object... args) {
-        log.error(new Formatter().format(format, args).toString());
+        log.error(String.format(format, args));
     }
 
     public static void fatal(String format, Object... args) {
-        log.fatal(new Formatter().format(format, args).toString());
+        log.fatal(String.format(format, args));
     }
 }

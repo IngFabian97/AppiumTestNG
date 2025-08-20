@@ -12,7 +12,7 @@ import utilities.Logs;
 
 public class DeeplinkTests extends BaseTest{
 
-    @Test(groups = {"regression, smoke"})
+    @Test(groups = {"regression", "smoke"})
     public void completarCompraDeepLinkTest(){
         final var deeplink = "swaglabs://complete";
 
@@ -49,7 +49,7 @@ public class DeeplinkTests extends BaseTest{
         Assert.assertEquals(titulo.getText(), "Sauce Labs Onesie", "El titulo del producto no es el esperado");
 }
 
-    @Test(groups = {"regression, smoke"})
+    @Test(groups = {"regression", "smoke"})
     public void webViewDeepLinkTest(){
         final var deeplink = "swaglabs://webview";
 
@@ -76,10 +76,10 @@ public class DeeplinkTests extends BaseTest{
         Assert.assertTrue(usernameInput.isDisplayed(), "El input de username no se muestra como se esperaba");
 
         Logs.debug("Regresando al contexto nativo");
-        utilities.ContextUtilities.switchNativeContext();
+    utilities.ContextUtilities.switchNativeContext();
 
-        Logs.info("Presionando el boton atras del dispositivo para regresar a la pagina anterior");
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+    Logs.info("Presionando el boton atras del dispositivo para regresar a la pagina anterior");
+    ((io.appium.java_client.android.AndroidDriver) driver).pressKey(new KeyEvent(AndroidKey.BACK));
 
         // Logs.info("Esperando que la pagina de webview cargue");
         // sleep(1500);

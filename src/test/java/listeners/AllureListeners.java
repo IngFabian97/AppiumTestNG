@@ -13,13 +13,13 @@ public class AllureListeners implements TestLifecycleListener{
 
         final var status = result.getStatus();
 
-        switch (status) {
-            case BROKEN, FAILED -> {
-                
-                if(new DriverProvider().get() != null){
+        if (new DriverProvider().get() != null) {
+            switch (status) {
+                case BROKEN, FAILED, PASSED, SKIPPED -> {
                     FileManager.getScreenShot();
                     FileManager.getPageSource();
                 }
+                default -> Logs.debug("Test finished with status: " + status);
             }
         }
     }

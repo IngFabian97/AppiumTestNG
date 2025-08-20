@@ -1,6 +1,7 @@
 package utilities;
 
 import io.appium.java_client.android.AndroidDriver;
+import java.util.Set;
 
 public class ContextUtilities {
     private static AndroidDriver getDriver() {
@@ -8,27 +9,29 @@ public class ContextUtilities {
     }
 
     public static void switchWebContext() {
-        final var driver = getDriver();
-        final var setContext = driver.getContextHandles();
+        final AndroidDriver androidDriver = getDriver();
+        final Set<String> setContext = androidDriver.getContextHandles();
         Logs.info("Set context: " + setContext);
 
-        for(var context : setContext) {
-            if(context.contains("WEBVIEW")) {
+        for (String context : setContext) {
+            if (context.contains("WEBVIEW")) {
                 Logs.info("Cambiando a contexto web: " + context);
-                driver.context(context);
+                androidDriver.context(context);
+                return;
             }
         }
     }
 
     public static void switchNativeContext() {
-        final var driver = getDriver();
-        final var setContext = driver.getContextHandles();
+        final AndroidDriver androidDriver = getDriver();
+        final Set<String> setContext = androidDriver.getContextHandles();
         Logs.info("Set context: " + setContext);
 
-        for(var context : setContext) {
-            if(context.contains("NATIVE_APP")) {
+        for (String context : setContext) {
+            if (context.contains("NATIVE_APP")) {
                 Logs.info("Cambiando a contexto nativo: " + context);
-                driver.context(context);
+                androidDriver.context(context);
+                return;
             }
         }
     }

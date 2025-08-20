@@ -5,11 +5,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 import org.apache.commons.io.FileUtils;
-import org.jsoup.Jsoup;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
 import io.qameta.allure.Attachment;
+import org.jsoup.Jsoup;
 
 public class FileManager {
     private static final String scrrenshotPath = "src/test/resources/screenshots/";
@@ -24,13 +24,12 @@ public class FileManager {
             final var file = new File(path);
             Logs.debug("Creandos los directorios padres si no existen");
             if(file.getParentFile().mkdirs()){
-                final var fileWriter = new FileWriter(file);
                 final var pageSource = new DriverProvider().get().getPageSource();
                 if(pageSource != null){
-                    fileWriter.write(Jsoup.parse(pageSource).toString());
+                    try (final var fileWriter = new FileWriter(file)){
+                        fileWriter.write(org.jsoup.Jsoup.parse(pageSource).toString());
+                    }
                 }
-
-                fileWriter.close();
             }
         }catch (IOException ioException){
             Logs.error("Error al guardar la estructura de la página: " + ioException.getLocalizedMessage());

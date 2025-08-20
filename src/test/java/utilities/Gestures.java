@@ -3,7 +3,6 @@ package utilities;
 import java.time.Duration;
 import java.util.List;
 
-import org.apache.commons.math3.analysis.function.Log;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Pause;
@@ -46,7 +45,7 @@ public class Gestures {
         ));
 
         Logs.debug("Ejecutando las acciones "); 
-        getDriver().perform(List.of(sequence));
+    getDriver().perform(List.of(sequence));
 
     }
 
@@ -76,7 +75,7 @@ public class Gestures {
         ));
 
         Logs.debug("Ejecutando las acciones");
-        getDriver().perform(List.of(sequence));
+    getDriver().perform(List.of(sequence));
     }
 
     public static void doubleTap(WebElement element) {
@@ -118,7 +117,7 @@ public class Gestures {
         ));
 
         Logs.debug("Ejecutando las acciones");
-        getDriver().perform(List.of(sequence));
+    getDriver().perform(List.of(sequence));
     }
 
     public static void dragTo(WebElement source, WebElement target) {
@@ -130,7 +129,8 @@ public class Gestures {
         sequence.addAction(finger.createPointerMove(
             Duration.ofMillis(1000),
             PointerInput.Origin.viewport(),
-            sourcePoint
+            sourcePoint.getX(),
+            sourcePoint.getY()
         ));
 
         Logs.debug("Presionando el elemento fuente");
@@ -145,7 +145,8 @@ public class Gestures {
         sequence.addAction(finger.createPointerMove(
             Duration.ofMillis(1000),
             PointerInput.Origin.viewport(),
-            targetPoint
+            targetPoint.getX(),
+            targetPoint.getY()
         ));
 
         Logs.debug("Esperando 1 segundo");
@@ -168,7 +169,8 @@ public class Gestures {
         sequence.addAction(finger.createPointerMove(
             Duration.ZERO,
             PointerInput.Origin.viewport(),
-            start
+            start.getX(),
+            start.getY()
         ));
 
         Logs.debug("Presionando el elemento");
@@ -183,7 +185,8 @@ public class Gestures {
         sequence.addAction(finger.createPointerMove(
             Duration.ofMillis(1000),
             PointerInput.Origin.viewport(),
-            end
+            end.getX(),
+            end.getY()
         ));
 
         Logs.debug("Levantando el dedo del elemento");
@@ -206,7 +209,7 @@ public class Gestures {
         swipeGeneral(startXPercentage, yPercentage, endXPercentage, yPercentage, element);
     }
 
-    private static void swipeVertical(double xPercentage, double startYPercentage, double endYPercentage, WebElement element) {
+    public static void swipeVertical(double xPercentage, double startYPercentage, double endYPercentage, WebElement element) {
         swipeGeneral(xPercentage, startYPercentage, xPercentage, endYPercentage, element);
     }
 

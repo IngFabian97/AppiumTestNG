@@ -18,12 +18,12 @@ public class LoginTests extends BaseTest{
 
     }
 
-    @Test(groups = {"regression, smoke"})
+    @Test(groups = {"regression", "smoke"})
     public void credencialesBloqueadasTest(){
         Logs.info("Escribiendo el username");
         driver.findElement(AppiumBy.accessibilityId("test-Username")).sendKeys("locked_out_user");
     
-        Logs.info("Escirbiendo el password");
+        Logs.info("Escribiendo el password");
         driver.findElement(AppiumBy.accessibilityId("test-Password")).sendKeys("secret_sauce");
 
         Logs.info("Haciendo click en el boton de login");
@@ -65,6 +65,26 @@ public class LoginTests extends BaseTest{
 
         Logs.info("Verificando que se llegue a la pagina de shopping");
         Assert.assertTrue(driver.findElement(AppiumBy.accessibilityId("test-PRODUCTS")).isDisplayed(), "No se llego a la pagina de shopping como se esperaba");
+    }
+
+    @Test(groups = {"regression"})
+    public void verificarLabelCredencialesTest(){
+    Logs.info("Haciendo scroll haciendo hacia arriba"); 
+    final var mainCanvas = driver.findElement(AppiumBy.id("android:id/content"));
+    
+    // porcentajes entre 0.0 y 1.0
+    Gestures.swipeVertical(0.5, 0.5, 0.2, mainCanvas);
+
+       Logs.info("Verificando los labels de las credenciales");
+       final var standardUserLabel = driver.findElement(AppiumBy.accessibilityId("test-standard_user"));
+       final var lockedOutUserLabel = driver.findElement(AppiumBy.accessibilityId("test-locked_out_user"));
+       final var problemUserLabel = driver.findElement(AppiumBy.accessibilityId("test-problem_user"));
+       final var passwordLabel = driver.findElement(AppiumBy.androidUIAutomator("text(\"secret_sauce\")"));
+        softAssert.assertTrue(standardUserLabel.isDisplayed(), "El label de standard_user no se muestra como se esperaba");
+        softAssert.assertTrue(lockedOutUserLabel.isDisplayed(), "El label de locked_out_user no se muestra como se esperaba");
+        softAssert.assertTrue(problemUserLabel.isDisplayed(), "El label de problem_user no se muestra como se esperaba");
+        softAssert.assertTrue(passwordLabel.isDisplayed(), "El label de password no se muestra como se esperaba");
+        softAssert.assertAll();
     }
 
 

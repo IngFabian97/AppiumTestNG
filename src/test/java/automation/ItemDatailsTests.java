@@ -33,7 +33,7 @@ public class ItemDatailsTests extends BaseTest{
         // sleep(1500);
     }
 
-    @Test(groups = {"regression, smoke"})
+    @Test(groups = {"regression", "smoke"})
     public void verificarPaginaTest(){
         Logs.info("Verificando el detaller del producto");
         final var botonBackProducts= driver.findElement(AppiumBy.accessibilityId("test-BACK TO PRODUCTS"));
@@ -67,10 +67,10 @@ public class ItemDatailsTests extends BaseTest{
         softAssert.assertTrue(title.isDisplayed(), "No se ha regresado a la pagina de shopping como se esperaba");
     }
 
-    @Test(groups = {"regression, smoke"})
+    @Test(groups = {"regression", "smoke"})
     public void presionarBotonAtrasTest(){
         Logs.info("Presionando el boton de atras del dispositivo");
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        ((io.appium.java_client.android.AndroidDriver) driver).pressKey(new KeyEvent(AndroidKey.BACK));
 
         // Logs.info("Esperando que la pagina de shopping cargue");
         // sleep(1500);
